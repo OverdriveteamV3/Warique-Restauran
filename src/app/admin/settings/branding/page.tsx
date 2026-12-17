@@ -1,0 +1,1 @@
+import { AdminHeader } from "@/components/admin/admin-header"; import { BrandingEditor } from "@/components/admin/branding-editor"; export default function BrandingPage(){return <><AdminHeader eyebrow="Website & branding"title="Make it yours."/><BrandingEditor/></>}

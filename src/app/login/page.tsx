@@ -1,0 +1,1 @@
+import { AuthForm } from "@/components/storefront/auth-form"; export default function LoginPage(){return <div className="container-site py-16"><p className="eyebrow text-center text-primary">Welcome back</p><h1 className="display-title mb-10 mt-4 text-center text-[52px]">Your account.</h1><AuthForm mode="login"/></div>}

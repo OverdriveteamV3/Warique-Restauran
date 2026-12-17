@@ -1,0 +1,290 @@
+"use client";
+
+import Link from "next/link";
+import { Search, Grid2X2, List, X, Leaf } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import type { Category, Product } from "@/types/catalog";
+import { ProductCard } from "@/components/products/product-card";
+import { useI18n } from "@/components/i18n/locale-provider";
+import { formatMoney } from "@/lib/utils";
+import { AddToBagButton } from "@/components/products/add-to-bag-button";
+import { isVegetarianProduct, productMatchesMenuCategory, VEGETARIAN_CATEGORY_SLUG } from "@/lib/catalog/dietary";
+import { hasActiveProductSearch, productMatchesSearchQuery } from "@/lib/catalog/product-search";
+import { cn } from "@/lib/utils";
+
+export function MenuExplorer({
+  products,
+  categories,
+  initialCategory = "all",
+  initialQuery = "",
+}: {
+  products: Product[];
+  categories: Category[];
+  initialCategory?: string;
+  initialQuery?: string;
+}) {
+  const { t } = useI18n();
+  const searchParams = useSearchParams();
+  const [category, setCategory] = useState(initialCategory);
+  const [query, setQuery] = useState(initialQuery);
+  const [dietary, setDietary] = useState(false);
+  const [view, setView] = useState<"visual" | "text">("visual");
+
+  useEffect(() => {
+    const fromUrl = searchParams.get("q");
+    if (fromUrl) setQuery(fromUrl);
+  }, [searchParams]);
+
+  const filtered = useMemo(() => {
+    const searching = hasActiveProductSearch(query);
+
+    return products.filter((product) => {
+      const productCategory = categories.find((item) => item.slug === product.categorySlug);
+      if (!searching && !productMatchesMenuCategory(product, category)) return false;
+      if (dietary && !isVegetarianProduct(product)) return false;
+      if (!productMatchesSearchQuery(product, query, productCategory)) return false;
+      return true;
+    });
+  }, [products, categories, category, query, dietary]);
+
+  const grouped = useMemo(() => {
+    const vegetarianCategory = categories.find((item) => item.slug === VEGETARIAN_CATEGORY_SLUG);
+    if (category === VEGETARIAN_CATEGORY_SLUG && vegetarianCategory) {
+      return filtered.length > 0 ? [{ category: vegetarianCategory, products: filtered }] : [];
+    }
+    return categories
+      .filter((item) => item.slug !== VEGETARIAN_CATEGORY_SLUG)
+      .map((item) => ({
+        category: item,
+        products: filtered.filter((product) => product.categorySlug === item.slug),
+      }))
+      .filter((group) => group.products.length > 0);
+  }, [categories, filtered, category]);
+
+  function clearFilters() {
+    setQuery("");
+    setDietary(false);
+    setCategory("all");
+  }
+
+  return (
+    <>
+      <div className="sticky top-[72px] z-30 border-y border-[#E9E0D4]/70 bg-[#FAF9F6]/95 backdrop-blur-md">
+        <div
+          className="container-site flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="tablist"
+          aria-label={t("pages.menu.categoriesAria")}
+        >
+          <CategoryTab active={category === "all"} onClick={() => setCategory("all")}>
+            {t("pages.menu.all")}
+          </CategoryTab>
+          {categories.map((item) => (
+            <CategoryTab
+              key={item.id}
+              active={category === item.slug}
+              onClick={() => setCategory(item.slug)}
+            >
+              {item.name}
+            </CategoryTab>
+          ))}
+        </div>
+      </div>
+
+      <div className="container-site py-6 md:py-8">
+        <div className="rounded-2xl border border-[#E9E0D4]/80 bg-white p-4 shadow-[0_12px_40px_-32px_rgba(62,39,35,0.28)] md:p-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="menu-search-shell flex min-h-11 flex-1 items-center gap-3 rounded-xl border border-[#E9E0D4] bg-[#FAF9F6] px-3.5 transition-colors focus-within:border-[#C9B9A8] md:max-w-md">
+              <Search size={17} className="shrink-0 text-muted-foreground" aria-hidden />
+              <label htmlFor="menu-search" className="sr-only">
+                {t("pages.menu.searchLabel")}
+              </label>
+              <input
+                id="menu-search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={t("pages.menu.searchPlaceholder")}
+                className="menu-search-input min-w-0 flex-1 bg-transparent text-sm"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label={t("pages.menu.clearSearch")}
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition hover:bg-[#F0EAE2]"
+                >
+                  <X size={15} />
+                </button>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 lg:justify-end">
+              <label className="flex min-h-10 cursor-pointer items-center gap-2.5 rounded-full border border-[#E9E0D4] bg-[#FAF9F6] px-3.5 text-xs font-medium text-foreground/85">
+                <input
+                  type="checkbox"
+                  checked={dietary}
+                  onChange={(event) => setDietary(event.target.checked)}
+                  className="h-4 w-4 rounded border-[#C9B9A8] accent-[#3E2723]"
+                />
+                <Leaf size={14} className="text-[#5C7352]" aria-hidden />
+                {t("pages.menu.vegetarian")}
+              </label>
+
+              <ViewToggle view={view} setView={setView} t={t} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="container-site pb-20">
+        {filtered.length === 0 && (
+          <div className="rounded-2xl border border-dashed border-[#E9E0D4] bg-[#FAF9F6] py-16 text-center">
+            <h2 className="font-serif text-3xl text-[#3E2723] md:text-4xl">{t("pages.menu.emptyTitle")}</h2>
+            <p className="mt-3 text-sm text-muted-foreground">{t("pages.menu.emptyBody")}</p>
+            <button
+              type="button"
+              className="mt-6 min-h-11 rounded-full border border-[#E9E0D4] bg-white px-5 text-xs font-semibold transition hover:bg-[#F4F2EE]"
+              onClick={clearFilters}
+            >
+              {t("pages.menu.clearFilters")}
+            </button>
+          </div>
+        )}
+
+        {filtered.length > 0 && view === "visual" && (
+          <div className="grid grid-cols-1 gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {filtered.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        )}
+
+        {filtered.length > 0 && view === "text" && (
+          <div className="mx-auto max-w-6xl space-y-6">
+            {grouped.map((group) => (
+              <section
+                key={group.category.id}
+                className="overflow-hidden rounded-2xl border border-[#E9E0D4]/80 bg-white shadow-[0_14px_44px_-32px_rgba(62,39,35,0.35)]"
+              >
+                <header className="border-b border-[#E9E0D4]/70 bg-gradient-to-r from-[#FAF9F6] to-[#F4F2EE] px-5 py-5 md:px-7 md:py-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8E4535]">
+                    {t("pages.menu.sectionEyebrow")}
+                  </p>
+                  <h2 className="mt-1.5 font-serif text-[28px] font-semibold leading-tight text-[#3E2723] md:text-[32px]">
+                    {group.category.name}
+                  </h2>
+                  {group.category.description && (
+                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{group.category.description}</p>
+                  )}
+                </header>
+                <ul className="grid grid-cols-1 px-5 md:grid-cols-2 md:gap-x-12 md:px-7">
+                  {group.products.map((product) => (
+                    <li key={product.id} className="border-b border-[#E9E0D4]/60 py-4 md:py-5">
+                      <MenuTextRow product={product} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+
+function CategoryTab({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={active}
+      onClick={onClick}
+      className={cn(
+        "min-h-10 shrink-0 rounded-full px-4 text-xs font-semibold tracking-wide transition",
+        active
+          ? "bg-[#3E2723] text-[#FAF6EF] shadow-sm"
+          : "border border-transparent bg-white/80 text-[#625B55] hover:border-[#E9E0D4] hover:bg-white",
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+function MenuTextRow({ product }: { product: Product }) {
+  const { t } = useI18n();
+  return (
+    <article className="group">
+      <div className="flex items-baseline gap-2">
+        <Link
+          href={`/product/${product.slug}`}
+          className="font-serif text-lg font-semibold leading-snug text-[#3E2723] transition hover:text-[#8E4535] md:text-xl"
+        >
+          {product.name}
+        </Link>
+        <span className="min-h-[1px] min-w-4 flex-1 translate-y-[-0.2em] border-b border-dotted border-[#C9B9A8]/90" aria-hidden />
+        <span className="shrink-0 text-sm font-semibold tabular-nums text-[#3E2723]">
+          {formatMoney(product.basePriceCents)}
+        </span>
+      </div>
+      <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">{product.shortDescription}</p>
+      <div className="mt-3 flex items-center justify-end gap-3">
+        {!product.isAvailable && (
+          <span className="text-[11px] font-medium text-error">{t("product.soldOut")}</span>
+        )}
+        <AddToBagButton product={product} compact />
+      </div>
+    </article>
+  );
+}
+
+function ViewToggle({
+  view,
+  setView,
+  t,
+}: {
+  view: "visual" | "text";
+  setView: (v: "visual" | "text") => void;
+  t: (path: string) => string;
+}) {
+  return (
+    <div
+      className="inline-flex items-center rounded-full border border-[#E9E0D4] bg-[#FAF9F6] p-0.5"
+      role="group"
+      aria-label={t("pages.menu.visualView")}
+    >
+      {(
+        [
+          ["visual", Grid2X2, t("pages.menu.visualView")] as const,
+          ["text", List, t("pages.menu.textView")] as const,
+        ] as const
+      ).map(([mode, Icon, label]) => {
+        const active = view === mode;
+        return (
+          <button
+            key={mode}
+            type="button"
+            onClick={() => setView(mode)}
+            aria-label={label}
+            aria-pressed={active}
+            className={cn(
+              "flex h-9 w-10 items-center justify-center rounded-full transition sm:w-11",
+              active ? "bg-[#3E2723] text-[#FAF6EF] shadow-sm" : "text-[#625B55] hover:bg-white",
+            )}
+          >
+            <Icon size={mode === "text" ? 17 : 15} strokeWidth={active ? 2.25 : 1.75} />
+          </button>
+        );
+      })}
+    </div>
+  );
+}

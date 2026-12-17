@@ -1,0 +1,18 @@
+{
+  "license": "Unsplash License — https://unsplash.com/license",
+  "source": "https://unsplash.com",
+  "assets": [
+    { "path": "gallery/cafe-hero.jpg", "sourceId": "photo-1554118811-1e0d58224f24", "slot": "Homepage hero", "alt": "Warm café interior" },
+    { "path": "products/coffee.jpg", "sourceId": "photo-1495474472287-4d71bcdd2085", "slot": "Coffee category", "alt": "Crafted coffee" },
+    { "path": "products/matcha.jpg", "sourceId": "photo-1515823064-d6e0c04616a7", "slot": "Matcha category", "alt": "Matcha latte" },
+    { "path": "products/pastries.jpg", "sourceId": "photo-1555507036-ab1f4038808a", "slot": "Pastries category", "alt": "Fresh croissants" },
+    { "path": "products/bread.jpg", "sourceId": "photo-1509440159596-0249088772ff", "slot": "Bread category", "alt": "Artisan bread" },
+    { "path": "products/breakfast.jpg", "sourceId": "photo-1533089860892-a7c6f0a88666", "slot": "Breakfast category", "alt": "Breakfast plate" },
+    { "path": "products/lunch.jpg", "sourceId": "photo-1553909489-cd47e0907980", "slot": "Lunch category", "alt": "Café lunch" },
+    { "path": "products/desserts.jpg", "sourceId": "photo-1578985545062-69928b1d9587", "slot": "Desserts category", "alt": "Café dessert" },
+    { "path": "products/refreshments.jpg", "sourceId": "photo-1544145945-f90425340c7e", "slot": "Refreshments category", "alt": "Cold refreshments" },
+    { "path": "gallery/cafe-seating.jpg", "sourceId": "photo-1445116572660-236099ec97a0", "slot": "Visit and story", "alt": "Café seating" },
+    { "path": "gallery/baker.jpg", "sourceId": "photo-1556910103-1c02745aae4d", "slot": "Brand story", "alt": "Baker preparing food" },
+    { "path": "gallery/popup.jpg", "sourceId": "photo-1511081692775-05d0f180a065", "slot": "Events", "alt": "Café pop-up counter" }
+  ]
+}

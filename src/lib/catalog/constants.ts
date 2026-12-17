@@ -1,0 +1,1 @@
+export const FEATURED_HOME_LIMIT = 8;

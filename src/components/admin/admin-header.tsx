@@ -1,0 +1,1 @@
+export function AdminHeader({eyebrow,title,children}:{eyebrow?:string;title:string;children?:React.ReactNode}){return <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div>{eyebrow&&<p className="text-[10px] uppercase tracking-widest text-[#8B8177]">{eyebrow}</p>}<h1 className="mt-1 font-serif text-4xl">{title}</h1></div>{children}</div>}

@@ -1,0 +1,1 @@
+import { AccountContent } from "@/components/storefront/account-content"; import { notFound } from "next/navigation"; import { demoBusiness } from "@/config/business"; export default function AccountBookingsPage(){if(!demoBusiness.features.customerAccountsEnabled)notFound();return <div className="container-site py-16"><AccountContent view="bookings"/></div>}

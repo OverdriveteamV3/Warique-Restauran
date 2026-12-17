@@ -1,0 +1,1 @@
+import { AuthForm } from "@/components/storefront/auth-form"; export default function ForgotPage(){return <div className="container-site py-16"><h1 className="display-title mb-10 text-center text-[52px]">Reset your password.</h1><AuthForm mode="forgot"/></div>}

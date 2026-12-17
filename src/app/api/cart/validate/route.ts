@@ -1,0 +1,7 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { cartLineSchema } from "@/lib/validation/schemas";
+import { quoteCart } from "@/services/catalog/pricing";
+import { catalogService } from "@/services/catalog/catalog-service";
+import { demoBusiness } from "@/config/business";
+export async function POST(request: Request) { if (!demoBusiness.features.cartEnabled) return NextResponse.json({ error: "Cart is unavailable." }, { status: 404 }); const parsed = z.object({ lines: z.array(cartLineSchema).min(1).max(50), fulfillment: z.enum(["pickup", "delivery"]).default("pickup"), discountCode: z.string().optional(), tipCents: z.number().int().min(0).default(0) }).safeParse(await request.json().catch(() => null)); if (!parsed.success) return NextResponse.json({ error: "Invalid cart." }, { status: 400 }); try { const products = await catalogService.listProducts(); const delivery = parsed.data.fulfillment === "delivery" ? demoBusiness.delivery.feeCents : 0; const discount = parsed.data.discountCode?.toUpperCase() === "WELCOME10" ? Math.round(0) : 0; const quote = quoteCart(parsed.data.lines, products, demoBusiness.tax.rateBasisPoints, delivery, discount, parsed.data.tipCents); return NextResponse.json({ ...quote, items: quote.items.map((item) => ({ key: item.key, unitPriceCents: item.unitPriceCents, lineTotalCents: item.lineTotalCents })) }); } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Cart could not be validated." }, { status: 409 }); } }

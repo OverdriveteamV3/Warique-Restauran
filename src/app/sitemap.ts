@@ -1,0 +1,3 @@
+import type { MetadataRoute } from "next";
+import { products,categories,events } from "@/config/demo-data";
+export default function sitemap():MetadataRoute.Sitemap{const base=process.env.NEXT_PUBLIC_APP_URL??"http://localhost:3000";const paths=["","/menu","/about","/gallery","/locations","/contact","/booking","/events","/catering","/privacy","/terms","/refund-policy","/accessibility",...categories.map(c=>`/menu/${c.slug}`),...products.filter(p=>p.isAvailable).map(p=>`/product/${p.slug}`),...events.map(()=>"/events")];return [...new Set(paths)].map(path=>({url:`${base}${path}`,lastModified:new Date(),changeFrequency:path.startsWith("/product")?"weekly":"monthly",priority:path===""?1:path==="/menu"?.9:.7}))}
