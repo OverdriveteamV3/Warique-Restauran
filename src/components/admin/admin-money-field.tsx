@@ -31,6 +31,7 @@ type AdminMoneyFieldProps = {
   className?: string;
   inputClassName?: string;
   ariaLabel?: string;
+  disabled?: boolean;
 };
 
 export function AdminMoneyField({
@@ -40,6 +41,7 @@ export function AdminMoneyField({
   className,
   inputClassName,
   ariaLabel = "Price",
+  disabled,
 }: AdminMoneyFieldProps) {
   const [display, setDisplay] = useState(
     defaultValue !== undefined ? formatDollars(defaultValue) : "",
@@ -50,7 +52,7 @@ export function AdminMoneyField({
 
   return (
     <div className={cn("relative", className)}>
-      <input type="hidden" name={name} value={hiddenValue} />
+      {!disabled && <input type="hidden" name={name} value={hiddenValue} />}
       <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-[#7B7269]">
         $
       </span>
@@ -59,7 +61,8 @@ export function AdminMoneyField({
         inputMode="decimal"
         autoComplete="off"
         value={display}
-        required={required}
+        required={required && !disabled}
+        disabled={disabled}
         onChange={(e) => setDisplay(sanitizeMoneyTyping(e.target.value))}
         onBlur={() => {
           const n = parseDollars(display);
