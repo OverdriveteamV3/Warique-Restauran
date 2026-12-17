@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { MenuExplorer } from "@/components/menu/menu-explorer";
+import { MenuPageHero } from "@/components/menu/menu-page-hero";
 import { catalogService } from "@/services/catalog/catalog-service";
 import { requireFeature } from "@/lib/permissions/features";
 import { demoBusiness } from "@/config/business";
@@ -21,15 +22,15 @@ export default async function MenuPage({ searchParams }: PageProps<"/menu">) {
   ]);
   const products = localizeProducts(productsRaw, locale);
   const categories = localizeCategories(categoriesRaw, locale);
+  const business = localizeBusiness(demoBusiness, locale);
   return (
     <>
-      <div className="container-site py-12 md:py-16">
-        <p className="eyebrow text-primary">{t("home.momentsEyebrow")}</p>
-        <h1 className="display-title mt-4 text-[54px] md:text-[72px]">{t("pages.menu.title")}.</h1>
-        <p className="mt-5 max-w-lg text-sm leading-6 text-muted-foreground">
-          {localizeBusiness(demoBusiness, locale).description}
-        </p>
-      </div>
+      <MenuPageHero
+        eyebrow={t("home.momentsEyebrow")}
+        title={`${t("pages.menu.title")}.`}
+        description={business.description}
+        business={demoBusiness}
+      />
       <Suspense fallback={null}>
         <MenuExplorer products={products} categories={categories} initialQuery={typeof q === "string" ? q : ""} />
       </Suspense>
