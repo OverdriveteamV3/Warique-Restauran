@@ -572,7 +572,7 @@ function MenuProductRow({
             className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition hover:bg-[#FAF9F6]"
             aria-expanded={expanded}
           >
-            <ProductThumb url={product.imageUrl} name={product.name} size="compact" />
+            <ProductThumb url={product.imageUrl} name={product.name} size="compact" featured={featured} />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold leading-tight text-[#3E2723]">{product.name}</p>
               <p className="mt-0.5 truncate text-[11px] text-[#7B7269]">
@@ -580,12 +580,10 @@ function MenuProductRow({
                 {!product.isAvailable ? " · Hidden" : ""}
               </p>
             </div>
-            <div className="flex shrink-0 items-center gap-1.5">
-              {featured && (
-                <span className="rounded bg-[#FFBF00]/35 px-1.5 py-0.5 text-[9px] font-bold text-[#6B4E3D]">★</span>
-              )}
-              <ChevronDown size={16} className={cn("text-[#7B7269] transition", expanded && "rotate-180")} />
-            </div>
+            <ChevronDown
+              size={16}
+              className={cn("shrink-0 text-[#7B7269] transition", expanded && "rotate-180")}
+            />
           </button>
 
           {expanded && (
@@ -681,7 +679,7 @@ function MenuProductRow({
 
         <div className="hidden px-4 py-2.5 lg:block">
           <div className={menuRowGrid}>
-            <ProductThumb url={product.imageUrl} name={product.name} />
+            <ProductThumb url={product.imageUrl} name={product.name} featured={featured} />
             <input
               name="name"
               defaultValue={product.name}
@@ -729,14 +727,6 @@ function MenuProductRow({
               />
             </label>
             <div className="flex items-center justify-end gap-1.5">
-              {featured && (
-                <span
-                  title="On homepage"
-                  className="mr-0.5 rounded bg-[#FFBF00]/30 px-1.5 py-0.5 text-[9px] font-bold text-[#6B4E3D]"
-                >
-                  ★
-                </span>
-              )}
               <label
                 title="Upload photo"
                 className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#E2DCD3] text-[#625B55] hover:bg-[#FAF9F6]"
@@ -831,10 +821,12 @@ function ProductThumb({
   url,
   name,
   size = "desktop",
+  featured = false,
 }: {
   url: string;
   name: string;
   size?: "desktop" | "compact";
+  featured?: boolean;
 }) {
   return (
     <div
@@ -844,6 +836,14 @@ function ProductThumb({
       )}
     >
       <Image src={url} alt="" fill sizes={size === "compact" ? "40px" : "44px"} className="object-cover" />
+      {featured && (
+        <span
+          title="On homepage favorites"
+          className="absolute left-0 top-0 z-10 flex h-3.5 w-3.5 items-center justify-center rounded-br-sm bg-[#FFBF00] text-[8px] font-bold leading-none text-[#3E2723] shadow-sm"
+        >
+          ★
+        </span>
+      )}
       <span className="sr-only">{name}</span>
     </div>
   );
