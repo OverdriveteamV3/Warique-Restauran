@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 export const DEMO_ADMIN_COOKIE = "bakery_demo_admin";
 
 export function getDemoAdminPassword() {
-  return process.env.DEMO_ADMIN_PASSWORD ?? "colombia-admin";
+  return process.env.DEMO_ADMIN_PASSWORD ?? "warique-admin";
 }
 
 export async function hasDemoAdminSession() {

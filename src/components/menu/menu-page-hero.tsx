@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { BusinessConfig } from "@/types/business";
 import { HeroLogo } from "@/components/storefront/hero-logo";
 
-const MENU_LOCATION_IMAGE = "/demo/gallery/cafe-storefront.jpg";
+const MENU_LOCATION_IMAGE = "/demo/gallery/warique-storefront.jpg";
 
 export function MenuPageHero({
   eyebrow,
@@ -15,7 +15,7 @@ export function MenuPageHero({
   description?: string;
   business: BusinessConfig;
 }) {
-  const logoSrc = business.logos.primary ?? "/branding/cafe-de-colombia-logo.png";
+  const logoSrc = business.logos.primary ?? "/branding/warique-logo.png";
 
   return (
     <section className="relative overflow-hidden border-b border-border/55">

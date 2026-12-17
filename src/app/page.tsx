@@ -28,7 +28,7 @@ export default async function Home() {
     <>
       <HomeMobileIntro
         title={t("home.mobileTitle")}
-        logoSrc={b.logos.primary ?? "/branding/cafe-de-colombia-logo.png"}
+        logoSrc={b.logos.primary ?? "/branding/warique-logo.png"}
         businessName={b.name}
       />
 
@@ -42,7 +42,7 @@ export default async function Home() {
         <div className="container-site">
           <div className="mb-4 flex items-end justify-between gap-4 lg:mb-5">
             <div>
-              <h2 className="font-serif text-[26px] font-semibold leading-tight text-[#3E2723] md:text-[30px]">{t("home.favorites")}</h2>
+              <h2 className="font-serif text-[26px] font-semibold leading-tight text-foreground md:text-[30px]">{t("home.favorites")}</h2>
               <p className="mt-1 text-sm text-muted-foreground lg:hidden">{t("home.favoritesSubtitle")}</p>
             </div>
             <Button asChild variant="link" className="hidden text-sm md:flex">
@@ -66,8 +66,8 @@ export default async function Home() {
         <div className="container-site grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
           <div className="relative h-[300px] overflow-hidden rounded-2xl lg:h-[320px] xl:h-[360px]">
             <Image
-              src="/demo/gallery/cafe-storefront.jpg"
-              alt="Café de Colombia Bakery storefront with bougainvillea and outdoor seating"
+              src="/demo/gallery/warique-storefront.jpg"
+              alt="Warique Restauran storefront on 37th Avenue in Jackson Heights"
               fill
               quality={95}
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -109,12 +109,12 @@ export default async function Home() {
 }
 
 const momentCards = [
-  { slug: "coffee", placement: "col-start-1 row-start-1 lg:col-start-1 lg:row-start-1" },
-  { slug: "matcha", placement: "col-start-2 row-start-1 lg:col-start-2 lg:row-start-1" },
-  { slug: "pastries", placement: "col-start-2 row-start-2 lg:col-start-3 lg:row-start-1" },
+  { slug: "ceviches", placement: "col-start-1 row-start-1 lg:col-start-1 lg:row-start-1" },
+  { slug: "appetizers", placement: "col-start-2 row-start-1 lg:col-start-2 lg:row-start-1" },
+  { slug: "main-courses", placement: "col-start-2 row-start-2 lg:col-start-3 lg:row-start-1" },
   { slug: "desserts", placement: "col-start-1 row-start-2 lg:col-start-1 lg:row-start-2" },
-  { slug: "breakfast", placement: "col-start-1 row-start-3 lg:col-start-2 lg:row-start-2" },
-  { slug: "lunch", placement: "col-start-2 row-start-3 lg:col-start-3 lg:row-start-2" },
+  { slug: "pollo-a-la-brasa", placement: "col-start-1 row-start-3 lg:col-start-2 lg:row-start-2" },
+  { slug: "seafood", placement: "col-start-2 row-start-3 lg:col-start-3 lg:row-start-2" },
 ] as const;
 
 function HomeMomentsBento({
@@ -127,13 +127,13 @@ function HomeMomentsBento({
   const bySlug = Object.fromEntries(categories.map((category) => [category.slug, category]));
 
   return (
-    <section className="home-section bg-[#FAF6EF]">
+    <section className="home-section bg-surface-alt">
       <div className="container-site">
-        <p className="flex items-center gap-3 font-serif text-[14px] italic text-[#3E2723] md:text-[15px]">
+        <p className="flex items-center gap-3 font-serif text-[14px] italic text-foreground md:text-[15px]">
           {t("home.momentsEyebrow")}
-          <span className="h-[2px] max-w-[96px] flex-1 bg-[#FFBF00] md:max-w-[140px]" aria-hidden />
+          <span className="h-[2px] max-w-[96px] flex-1 bg-accent md:max-w-[140px]" aria-hidden />
         </p>
-        <h2 className="display-title mt-2 max-w-3xl text-[28px] leading-[1.1] text-[#3E2723] md:text-[34px]">
+        <h2 className="display-title mt-2 max-w-3xl text-[28px] leading-[1.1] text-foreground md:text-[34px]">
           {t("home.momentsTitle")}
         </h2>
 

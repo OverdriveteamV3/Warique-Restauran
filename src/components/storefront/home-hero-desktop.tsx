@@ -6,7 +6,7 @@ import { HeroLogo } from "@/components/storefront/hero-logo";
 
 export function HomeHeroDesktop({ business }: { business: BusinessConfig }) {
   const h = business.hero;
-  const logoSrc = business.logos.primary ?? "/branding/cafe-de-colombia-logo.png";
+  const logoSrc = business.logos.primary ?? "/branding/warique-logo.png";
 
   return (
     <section className="home-top-hero relative hidden overflow-visible bg-background lg:-mt-[76px] lg:block lg:pt-[76px]">
@@ -20,7 +20,7 @@ export function HomeHeroDesktop({ business }: { business: BusinessConfig }) {
             size="desktop"
             className="relative z-50 -mt-[52px] mb-1 xl:-mt-[58px]"
           />
-          <p className="font-serif text-[20px] font-medium italic leading-snug tracking-[-0.01em] text-[#6B4E3D] xl:text-[24px]">
+          <p className="font-serif text-[20px] font-medium italic leading-snug tracking-[-0.01em] text-primary xl:text-[24px]">
             {h.eyebrow} —
           </p>
           <h1 className="display-title mt-2 text-balance text-[36px] leading-[1.06] text-foreground xl:text-[42px]">
@@ -52,7 +52,7 @@ export function HomeHeroDesktop({ business }: { business: BusinessConfig }) {
         <div className="hero-image-shell relative h-full w-full">
           <Image
             src={h.image}
-            alt="Colombian coffee and pastries at Café de Colombia Bakery"
+            alt="Peruvian dishes at Warique Restauran in Jackson Heights"
             fill
             priority
             unoptimized

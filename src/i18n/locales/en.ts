@@ -64,18 +64,18 @@ export const en = {
     favorites: "Our Favorites",
     favoritesSubtitle: "Popular today",
     storyEyebrow: "Our story",
-    storyTitle: "Recipes from home, baked here daily.",
+    storyTitle: "Peruvian tradition in the heart of Jackson Heights.",
     storyCta: "More about us",
     visitEyebrow: "Visit us",
     momentsEyebrow: "Something for every moment",
     momentsTitle: "Find your usual. Or a new favorite.",
     moments: {
-      coffee: { title: "Coffee", description: "Authentic Colombian coffee and espresso classics." },
-      matcha: { title: "Matcha", description: "Vibrant, smooth, and made to order." },
-      pastries: { title: "Bakery & Pastries", description: "Pandebono, buñuelos, croissants and more." },
-      desserts: { title: "Desserts", description: "Flan, dulce de leche cheesecake and Colombian sweets." },
-      breakfast: { title: "Breakfast", description: "Colombian huevos pericos and arepa with fresh cheese." },
-      lunch: { title: "Lunch", description: "Mini bandeja paisa with grilled steak, chicharron, egg, plantain, rice and beans." },
+      ceviches: { title: "Ceviches", description: "Leche de tigre, fresh fish, and classic garnishes." },
+      appetizers: { title: "Appetizers", description: "Anticuchos, empanadas, and huancaína." },
+      "main-courses": { title: "Main Courses", description: "Lomo saltado, ají de gallina, and tallarines." },
+      desserts: { title: "Desserts", description: "Picarones, tres leches, and lucuma." },
+      "pollo-a-la-brasa": { title: "Pollo a la Brasa", description: "Jungle-seasoned rotisserie chicken." },
+      seafood: { title: "Seafood", description: "Jalea, sudado, and salsa macho." },
     },
   },
   cart: {
@@ -84,7 +84,7 @@ export const en = {
     pageTitle: "Your bag.",
     emptyTitle: "A little room for something good.",
     emptyPageTitle: "Your bag is waiting for something good.",
-    emptyBody: "Your bag is empty. Start with a morning pastry or your usual coffee.",
+    emptyBody: "Your bag is empty. Start with ceviche, chaufa, or pollo a la brasa.",
     subtotal: "Subtotal",
     tax: "Estimated tax",
     total: "Total",
@@ -102,17 +102,19 @@ export const en = {
     removeItem: "Remove {name}",
   },
   business: {
-    tagline: "Authentic Colombian Bakery & Café",
-    description: "Handmade Colombian pastries, fresh coffee, and café favorites baked every morning.",
+    tagline: "Traditional Peruvian Cuisine",
+    description:
+      "Authentic Peruvian flavors in Jackson Heights — ceviche, lomo saltado, pollo a la brasa, and recipes from home.",
     hero: {
-      eyebrow: "Hola, Bienvenidos",
-      title: "Authentic Colombian Bakery & Café",
-      description: "Freshly baked pastries, traditional flavors and Colombian coffee, made with tradition.",
+      eyebrow: "Bienvenidos",
+      title: "Traditional Peruvian Cuisine",
+      description:
+        "Ceviche, anticuchos, ají de gallina, and rotisserie chicken — made with tradition in Jackson Heights.",
       primaryLabel: "Order Online",
       secondaryLabel: "Book a Table",
     },
-    announcement: "Freshly baked every morning. Order ahead for pickup.",
-    footerCopyright: "Café de Colombia Bakery. All rights reserved.",
+    announcement: "Pollo a la brasa, ceviche, and classics from the Peruvian table.",
+    footerCopyright: "Warique Restauran. All rights reserved.",
     policies: {
       privacy:
         "We collect only the information needed to provide orders, reservations, and customer support. We do not sell personal information. Payment details are processed by Stripe and are never stored on our servers.",
@@ -126,7 +128,7 @@ export const en = {
   },
   admin: {
     addNew: "Add new",
-    brandTitle: "Café de Colombia",
+    brandTitle: "Warique Restauran",
     brandSubtitle: "Menu & operations",
     backToSite: "Back to website",
     nav: {
@@ -205,7 +207,7 @@ export const en = {
     about: {
       eyebrow: "Our story",
       title: "Made by hand. Rooted in the neighborhood.",
-      description: "Café de Colombia began with family recipes and the flavors of home.",
+      description: "Warique brings the flavors of Peru to 37th Avenue — ceviche, saltados, and pollo a la brasa for the neighborhood.",
     },
     menu: {
       title: "Menu",
@@ -217,7 +219,7 @@ export const en = {
       vegetarian: "Vegetarian only",
       visualView: "Visual menu",
       textView: "Text menu",
-      sectionEyebrow: "Café de Colombia",
+      sectionEyebrow: "Warique Restauran",
       emptyTitle: "Nothing on the menu matches.",
       emptyBody: "Try another search or clear your filters.",
       clearFilters: "Clear all filters",

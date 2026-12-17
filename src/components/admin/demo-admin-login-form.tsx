@@ -60,7 +60,7 @@ export function DemoAdminLoginForm() {
         {loading ? t("admin.login.signingIn") : t("admin.login.submit")}
       </Button>
       <p className="mt-4 text-center text-[11px] leading-5 text-muted-foreground">
-        {t("admin.login.hint", { password: "colombia-admin", envVar: "DEMO_ADMIN_PASSWORD" })}
+        {t("admin.login.hint", { password: "warique-admin", envVar: "DEMO_ADMIN_PASSWORD" })}
       </p>
     </form>
   );

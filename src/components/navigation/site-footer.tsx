@@ -9,7 +9,7 @@ import type { BusinessConfig } from "@/types/business";
 
 export function SiteFooter({ business }: { business: BusinessConfig }) {
   const { t } = useI18n();
-  const logoSrc = business.logos.primary ?? "/branding/cafe-de-colombia-logo.png";
+  const logoSrc = business.logos.primary ?? "/branding/warique-logo.png";
 
   return (
     <footer className="hidden border-t border-[#FFBF00]/25 bg-[#3E2723] text-[#FAF6EF] lg:block">

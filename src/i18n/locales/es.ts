@@ -66,18 +66,18 @@ export const es: MessageShape<typeof en> = {
     favorites: "Nuestros favoritos",
     favoritesSubtitle: "Popular hoy",
     storyEyebrow: "Nuestra historia",
-    storyTitle: "Recetas de casa, horneadas aquí cada día.",
+    storyTitle: "Tradición peruana en el corazón de Jackson Heights.",
     storyCta: "Conoce más",
     visitEyebrow: "Visítanos",
     momentsEyebrow: "Algo para cada momento",
     momentsTitle: "Encuentra lo de siempre. O un nuevo favorito.",
     moments: {
-      coffee: { title: "Café", description: "Café colombiano auténtico y clásicos de espresso." },
-      matcha: { title: "Matcha", description: "Vibrante, suave y preparado al momento." },
-      pastries: { title: "Panadería y pasteles", description: "Pandebono, buñuelos, croissants y más." },
-      desserts: { title: "Postres", description: "Flan, cheesecake de arequipe y dulces colombianos." },
-      breakfast: { title: "Desayuno", description: "Huevos pericos y arepa con queso fresco." },
-      lunch: { title: "Almuerzo", description: "Mini bandeja paisa con carne, chicharrón, huevo, plátano, arroz y frijoles." },
+      ceviches: { title: "Ceviches", description: "Leche de tigre, pescado fresco y garnishes clásicos." },
+      appetizers: { title: "Entradas", description: "Anticuchos, empanadas y huancaína." },
+      "main-courses": { title: "Platos de fondo", description: "Lomo saltado, ají de gallina y tallarines." },
+      desserts: { title: "Postres", description: "Picarones, tres leches y lúcuma." },
+      "pollo-a-la-brasa": { title: "Pollo a la brasa", description: "Pollo a la brasa con sazón de la selva." },
+      seafood: { title: "Mariscos", description: "Jalea, sudado y salsa macho." },
     },
   },
   cart: {
@@ -86,7 +86,7 @@ export const es: MessageShape<typeof en> = {
     pageTitle: "Tu bolsa.",
     emptyTitle: "Hay espacio para algo delicioso.",
     emptyPageTitle: "Tu bolsa espera algo delicioso.",
-    emptyBody: "Tu bolsa está vacía. Empieza con un pan de la mañana o tu café de siempre.",
+    emptyBody: "Tu bolsa está vacía. Empieza con ceviche, chaufa o pollo a la brasa.",
     subtotal: "Subtotal",
     tax: "Impuesto estimado",
     total: "Total",
@@ -104,17 +104,19 @@ export const es: MessageShape<typeof en> = {
     removeItem: "Quitar {name}",
   },
   business: {
-    tagline: "Panadería y cafetería colombiana auténtica",
-    description: "Pasteles colombianos hechos a mano, café fresco y favoritos de cafetería horneados cada mañana.",
+    tagline: "Cocina peruana tradicional",
+    description:
+      "Sabores peruanos auténticos en Jackson Heights — ceviche, lomo saltado, pollo a la brasa y recetas de casa.",
     hero: {
-      eyebrow: "Hola, bienvenidos",
-      title: "Panadería y cafetería colombiana auténtica",
-      description: "Pasteles recién horneados, sabores tradicionales y café colombiano, hechos con tradición.",
+      eyebrow: "Bienvenidos",
+      title: "Cocina peruana tradicional",
+      description:
+        "Ceviche, anticuchos, ají de gallina y pollo a la brasa — hechos con tradición en Jackson Heights.",
       primaryLabel: "Pedir en línea",
       secondaryLabel: "Reservar mesa",
     },
-    announcement: "Horneado fresco cada mañana. Pide con anticipación para recoger.",
-    footerCopyright: "Café de Colombia Bakery. Todos los derechos reservados.",
+    announcement: "Pollo a la brasa, ceviche y clásicos de la mesa peruana.",
+    footerCopyright: "Warique Restauran. Todos los derechos reservados.",
     policies: {
       privacy:
         "Recopilamos solo la información necesaria para pedidos, reservas y atención al cliente. No vendemos información personal. Los pagos los procesa Stripe y no guardamos datos de tarjeta en nuestros servidores.",
@@ -128,7 +130,7 @@ export const es: MessageShape<typeof en> = {
   },
   admin: {
     addNew: "Agregar",
-    brandTitle: "Café de Colombia",
+    brandTitle: "Warique Restauran",
     brandSubtitle: "Menú y operaciones",
     backToSite: "Volver al sitio",
     nav: {
@@ -207,7 +209,7 @@ export const es: MessageShape<typeof en> = {
     about: {
       eyebrow: "Nuestra historia",
       title: "Hecho a mano. Arraigado en el barrio.",
-      description: "Café de Colombia comenzó con recetas familiares y los sabores de casa.",
+      description: "Warique lleva los sabores del Perú a la 37th Avenue — ceviche, saltados y pollo a la brasa para el barrio.",
     },
     menu: {
       title: "Menú",
@@ -219,7 +221,7 @@ export const es: MessageShape<typeof en> = {
       vegetarian: "Solo vegetarianos",
       visualView: "Menú visual",
       textView: "Menú en texto",
-      sectionEyebrow: "Café de Colombia",
+      sectionEyebrow: "Warique Restauran",
       emptyTitle: "Nada coincide con tu búsqueda.",
       emptyBody: "Prueba otra búsqueda o quita los filtros.",
       clearFilters: "Quitar filtros",

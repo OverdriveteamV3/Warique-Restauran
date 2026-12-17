@@ -1,6 +1,6 @@
-# Overdrive Hospitality
+# Warique Restauran
 
-A white-label bakery, café, and hospitality template built with Next.js App Router, strict TypeScript, Tailwind CSS, Supabase, Stripe, and Resend. The default brand is Morrow & Bloom Café.
+Website for **Warique Restauran** — traditional Peruvian cuisine in Jackson Heights, Queens. Built with Next.js App Router, TypeScript, Tailwind CSS, and the Overdrive hospitality stack (Supabase, Stripe, Resend optional).
 
 ## Local development
 

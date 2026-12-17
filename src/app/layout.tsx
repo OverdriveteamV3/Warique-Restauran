@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { MobileBottomNav } from "@/components/navigation/mobile-bottom-nav";
 import "./globals.css";
 import { demoBusiness } from "@/config/business";
@@ -13,8 +13,8 @@ import { LocaleProvider } from "@/components/i18n/locale-provider";
 import { SkipToContent } from "@/components/i18n/skip-to-content";
 
 const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], display: "swap" });
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   display: "swap",
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
   title: { default: demoBusiness.seo.title, template: `%s | ${demoBusiness.name}` },
   description: demoBusiness.seo.description,
+  icons: { icon: demoBusiness.logos.favicon ?? demoBusiness.logos.primary },
   openGraph: {
     title: demoBusiness.seo.title,
     description: demoBusiness.seo.description,
@@ -41,7 +42,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang={locale}
       data-scroll-behavior="smooth"
       style={themeCssVariables(demoBusiness.colors)}
-      className={`${dmSans.variable} ${fraunces.variable} antialiased`}
+      className={`${dmSans.variable} ${cormorant.variable} antialiased`}
     >
       <body className="min-h-dvh">
         <LocaleProvider initialLocale={locale}>
@@ -60,14 +61,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             dangerouslySetInnerHTML={{
               __html: JSON.stringify({
                 "@context": "https://schema.org",
-                "@type": "CafeOrCoffeeShop",
+                "@type": "Restaurant",
                 name: business.name,
                 description: business.description,
                 telephone: business.contact.phone,
                 email: business.contact.email,
                 address: business.contact.address,
                 currenciesAccepted: business.currency,
-                servesCuisine: ["Bakery", "Coffee", "Brunch"],
+                servesCuisine: ["Peruvian", "Latin American"],
                 url: process.env.NEXT_PUBLIC_APP_URL,
               }),
             }}

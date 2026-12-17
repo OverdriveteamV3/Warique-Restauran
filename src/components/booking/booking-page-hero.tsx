@@ -12,7 +12,7 @@ export function BookingPageHero({
   description?: string;
   business: BusinessConfig;
 }) {
-  const logoSrc = business.logos.primary ?? "/branding/cafe-de-colombia-logo.png";
+  const logoSrc = business.logos.primary ?? "/branding/warique-logo.png";
 
   return (
     <section className="border-b border-border/60 bg-background">

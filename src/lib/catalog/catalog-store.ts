@@ -31,7 +31,7 @@ export type CatalogOverrides = {
 
 import { FEATURED_HOME_LIMIT } from "@/lib/catalog/constants";
 
-const DEFAULT_FEATURED = ["pandebono", "arepa-santandereana", "empanada-colombiana", "cafe-colombiano"];
+const DEFAULT_FEATURED = ["ceviche-de-pescado", "lomo-saltado", "1-4-pollo", "ceviche-mixto", "leche-de-tigre"];
 
 function defaultOverrides(): CatalogOverrides {
   return {

@@ -1,9 +1,66 @@
-import { describe,expect,it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { products } from "@/config/demo-data";
-import { defaultModifiers,quoteCart,unitPrice,validateModifiers,ModifierValidationError } from "@/services/catalog/pricing";
+import {
+  defaultModifiers,
+  quoteCart,
+  unitPrice,
+  validateModifiers,
+  ModifierValidationError,
+} from "@/services/catalog/pricing";
 import { cartLineKey } from "@/stores/cart-store";
 
-const cappuccino=products.find(p=>p.name==="Cappuccino")!;
-const croissant=products.find(p=>p.name==="Butter Croissant")!;
-describe("authoritative catalog pricing",()=>{it("calculates base and modifier prices in integer cents",()=>{const modifiers=[{groupId:"size",optionId:"large"},{groupId:"milk",optionId:"oat"},{groupId:"drink-extras",optionId:"shot"}];expect(unitPrice(cappuccino,modifiers)).toBe(525+150+75+125)});it("rejects missing required modifiers",()=>{expect(()=>validateModifiers(cappuccino,[])).toThrow(ModifierValidationError)});it("rejects unknown options and cross-product groups",()=>{expect(()=>unitPrice(cappuccino,[...defaultModifiers(cappuccino),{groupId:"food-extras",optionId:"salmon"}])).toThrow()});it("never accepts sold out items in a quote",()=>{const sold=products.find(p=>!p.isAvailable)!;expect(()=>quoteCart([{key:"x",productId:sold.id,quantity:1,modifiers:[],instructions:""}],products,887)).toThrow("no longer available")});it("recalculates totals and tax independently of client totals",()=>{const quote=quoteCart([{key:"a",productId:croissant.id,quantity:2,modifiers:[],instructions:""}],products,887);expect(quote.subtotalCents).toBe(850);expect(quote.taxCents).toBe(75);expect(quote.totalCents).toBe(925)});it("caps discounts and rejects invalid quantities",()=>{const line={key:"a",productId:croissant.id,quantity:1,modifiers:[],instructions:""};expect(quoteCart([line],products,0,0,99999).totalCents).toBe(0);expect(()=>quoteCart([{...line,quantity:0}],products,0)).toThrow()})});
-describe("cart line identity",()=>{it("merges equivalent selections regardless of order",()=>{const mods=defaultModifiers(cappuccino);expect(cartLineKey(cappuccino.id,mods,"oat")).toBe(cartLineKey(cappuccino.id,[...mods].reverse(),"oat"))});it("keeps instructions and distinct modifiers separate",()=>{const mods=defaultModifiers(cappuccino);expect(cartLineKey(cappuccino.id,mods,"a")).not.toBe(cartLineKey(cappuccino.id,mods,"b"))})});
+const chaufa = products.find((p) => p.name === "Arroz Chaufa")!;
+const ceviche = products.find((p) => p.name === "Ceviche de Pescado")!;
+
+describe("authoritative catalog pricing", () => {
+  it("calculates base and modifier prices in integer cents", () => {
+    const modifiers = [{ groupId: "chaufa-protein", optionId: "carne" }];
+    expect(unitPrice(chaufa, modifiers)).toBe(1200 + 200);
+  });
+
+  it("rejects missing required modifiers", () => {
+    expect(() => validateModifiers(chaufa, [])).toThrow(ModifierValidationError);
+  });
+
+  it("rejects unknown options and cross-product groups", () => {
+    expect(() =>
+      unitPrice(chaufa, [...defaultModifiers(chaufa), { groupId: "pollo-side", optionId: "maduros" }]),
+    ).toThrow();
+  });
+
+  it("never accepts sold out items in a quote", () => {
+    const sold = products.find((p) => !p.isAvailable)!;
+    expect(() => quoteCart([{ key: "x", productId: sold.id, quantity: 1, modifiers: [], instructions: "" }], products, 887)).toThrow(
+      "no longer available",
+    );
+  });
+
+  it("recalculates totals and tax independently of client totals", () => {
+    const quote = quoteCart(
+      [{ key: "a", productId: ceviche.id, quantity: 2, modifiers: [], instructions: "" }],
+      products,
+      887,
+    );
+    expect(quote.subtotalCents).toBe(3000);
+    expect(quote.taxCents).toBe(266);
+    expect(quote.totalCents).toBe(3266);
+  });
+
+  it("caps discounts and rejects invalid quantities", () => {
+    const line = { key: "a", productId: ceviche.id, quantity: 1, modifiers: [], instructions: "" };
+    expect(quoteCart([line], products, 0, 0, 99999).totalCents).toBe(0);
+    expect(() => quoteCart([{ ...line, quantity: 0 }], products, 0)).toThrow();
+  });
+});
+
+describe("cart line identity", () => {
+  it("merges equivalent selections regardless of order", () => {
+    const mods = defaultModifiers(chaufa);
+    expect(cartLineKey(chaufa.id, mods, "oat")).toBe(cartLineKey(chaufa.id, [...mods].reverse(), "oat"));
+  });
+
+  it("keeps instructions and distinct modifiers separate", () => {
+    const mods = defaultModifiers(chaufa);
+    expect(cartLineKey(chaufa.id, mods, "a")).not.toBe(cartLineKey(chaufa.id, mods, "b"));
+  });
+});
