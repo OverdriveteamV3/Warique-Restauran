@@ -13,17 +13,23 @@ export function ProductCard({
   product,
   priority = false,
   elevated = false,
+  compact = false,
 }: {
   product: Product;
   priority?: boolean;
   elevated?: boolean;
+  /** Tighter layout for homepage favorites carousel */
+  compact?: boolean;
 }) {
   const { t } = useI18n();
   return (
-    <article className={cn("group min-w-0", elevated && "card-elevated p-3")}>
+    <article className={cn("group min-w-0", elevated && (compact ? "card-elevated p-2" : "card-elevated p-3"))}>
       <Link
         href={`/product/${product.slug}`}
-        className="relative block aspect-square overflow-hidden rounded-2xl bg-secondary"
+        className={cn(
+          "relative block overflow-hidden rounded-xl bg-secondary md:rounded-2xl",
+          compact ? "h-32 sm:h-36 md:h-[9.5rem]" : "aspect-square",
+        )}
       >
         <Image
           src={product.imageUrl}
@@ -50,15 +56,23 @@ export function ProductCard({
           </span>
         )}
       </Link>
-      <div className={cn("pt-3", elevated && "px-1 pb-1")}>
-        <Link href={`/product/${product.slug}`} className="font-serif text-lg font-semibold leading-snug hover:text-primary">
+      <div className={cn(compact ? "pt-2" : "pt-3", elevated && "px-0.5 pb-0.5")}>
+        <Link
+          href={`/product/${product.slug}`}
+          className={cn(
+            "font-serif font-semibold leading-snug hover:text-primary",
+            compact ? "text-[15px] line-clamp-1" : "text-lg",
+          )}
+        >
           {product.name}
         </Link>
-        <p className="mt-1 line-clamp-2 text-[12px] leading-5 text-muted-foreground">{product.shortDescription}</p>
-        <div className="mt-3 flex items-center justify-between gap-2">
+        {!compact && (
+          <p className="mt-1 line-clamp-2 text-[12px] leading-5 text-muted-foreground">{product.shortDescription}</p>
+        )}
+        <div className={cn("flex items-center justify-between gap-2", compact ? "mt-1.5" : "mt-3")}>
           <span className="text-sm font-semibold text-foreground">{formatMoney(product.basePriceCents)}</span>
           <div className="flex items-center gap-2">
-            {product.modifierGroups.length > 0 && product.isAvailable && (
+            {!compact && product.modifierGroups.length > 0 && product.isAvailable && (
               <Link href={`/product/${product.slug}`} className="text-[11px] font-semibold text-muted-foreground underline-offset-2 hover:underline">
                 {t("product.customize")}
               </Link>

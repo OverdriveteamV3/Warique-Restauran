@@ -6,6 +6,7 @@ import { ProductCard } from "@/components/products/product-card";
 import { cn } from "@/lib/utils";
 
 const PER_SLIDE = 4;
+const HOME_FAVORITES_MAX = 4;
 
 function chunkProducts(products: Product[], size: number) {
   const chunks: Product[][] = [];
@@ -16,7 +17,10 @@ function chunkProducts(products: Product[], size: number) {
 }
 
 export function HomeFavoritesCarousel({ products }: { products: Product[] }) {
-  const slides = useMemo(() => chunkProducts(products, PER_SLIDE), [products]);
+  const slides = useMemo(
+    () => chunkProducts(products.slice(0, HOME_FAVORITES_MAX), PER_SLIDE),
+    [products],
+  );
   const slideCount = slides.length;
 
   const [page, setPage] = useState(0);
@@ -59,7 +63,7 @@ export function HomeFavoritesCarousel({ products }: { products: Product[] }) {
       </div>
 
       {slideCount > 1 && (
-        <div className="mt-5 flex items-center justify-center gap-2" role="tablist" aria-label="Favorites carousel">
+        <div className="mt-3 flex items-center justify-center gap-1.5" role="tablist" aria-label="Favorites carousel">
           {slides.map((_, dot) => {
             const isActive = activeDot === dot;
             return (
@@ -71,8 +75,8 @@ export function HomeFavoritesCarousel({ products }: { products: Product[] }) {
                 aria-label={`Show favorites slide ${dot + 1}`}
                 onClick={() => goTo(dot)}
                 className={cn(
-                  "h-2.5 rounded-full transition-all duration-300",
-                  isActive ? "w-7 bg-foreground" : "w-2.5 bg-[#D9C8B0] hover:bg-[#C9B89F]",
+                  "h-2 rounded-full transition-all duration-300",
+                  isActive ? "w-5 bg-primary" : "w-2 bg-border hover:bg-muted-foreground/40",
                 )}
               />
             );
@@ -85,12 +89,13 @@ export function HomeFavoritesCarousel({ products }: { products: Product[] }) {
 
 function FavoritesSlide({ products, slideIndex }: { products: Product[]; slideIndex: number }) {
   return (
-    <div className="grid min-w-full shrink-0 grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <div className="grid min-w-full shrink-0 grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
       {products.map((product, index) => (
         <ProductCard
           key={`${slideIndex}-${product.id}`}
           product={product}
           elevated
+          compact
           priority={slideIndex === 0 && index < 2}
         />
       ))}

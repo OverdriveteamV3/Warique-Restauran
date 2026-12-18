@@ -38,9 +38,9 @@ export default async function Home() {
         <HomeCategoryFilters categories={categories} />
       </section>
 
-      <section className="home-section home-section--tight-top bg-surface">
-        <div className="container-site">
-          <div className="mb-4 flex items-end justify-between gap-4 lg:mb-5">
+      <section className="home-section home-section--tight-top bg-surface pb-3 lg:pb-4">
+        <div className="container-site max-w-[1180px]">
+          <div className="mb-3 flex items-end justify-between gap-4 lg:mb-4">
             <div>
               <h2 className="font-serif text-[26px] font-semibold leading-tight text-foreground md:text-[30px]">{t("home.favorites")}</h2>
               <p className="mt-1 text-sm text-muted-foreground lg:hidden">{t("home.favoritesSubtitle")}</p>
